@@ -50,6 +50,7 @@ Em 2024: **114.694 nascimentos elegíveis**, 104.576 em T=1 e 10.118 em T=0, nen
 - **Série 2014–2024** ([notebook 04](notebooks/principal/04_evolucao_historica.ipynb)): diferença ATO negativa nos onze anos, de −0,58 p.p. (2020) a −1,90 p.p. (2023), sem tendência monotônica. São estimativas pontuais, **sem IC anual e sem teste de diferença entre anos**; cada ano tem sua própria população de sobreposição.
 - **Temporalidade** ([notebook 05](notebooks/principal/05_temporalidade_prenatal.ipynb)): a análise descreve a composição por duração gestacional e a seleção antes do filtro de início do pré-natal; não identifica a magnitude nem a direção do possível viés temporal.
 - **Análise complementar** ([notebook 06](notebooks/principal/06_analise_preditiva_e_peso.ipynb)): regressão logística do desfecho (< 2.500 g, com < 2.600 g como sensibilidade do ponto de corte), com equação, coeficientes estimados, dicionário das variáveis, OR ajustadas, desempenho preditivo fora da amostra e interpretabilidade por SHAP (escala log-odds); e peso ao nascer em gramas por mês de início (Welch). Trata de previsão, associação e interpretabilidade do modelo, não de estimação causal, e não altera o ATO.
+- **Distribuição do peso ao nascer** ([notebook 07](notebooks/principal/07_distribuicao_peso_ao_nascer.ipynb)): histogramas, boxplot, KDE, ECDF, percentis e cauda inferior, por grupo de início do pré-natal. Análise descritiva, sem ajuste.
 - **Relatório de análises estatísticas** ([docs/relatorio_analises_comentadas](docs/relatorio_analises_comentadas/README.md)): PDF de 10 páginas e fonte LaTeX que explicam e interpretam as análises, incluindo o fluxo de seleção, o teste de Welch, a equação do modelo logístico, o dicionário das variáveis, as razões de chances com IC, a comparação dos modelos, a calibração, a análise SHAP e as equações do escore e dos pesos ATO.
 
 Consolidação com a origem de cada número: [RESUMO_PARA_REDACAO.md](docs/sp_capital_ato/RESUMO_PARA_REDACAO.md).
@@ -68,7 +69,7 @@ Consolidação com a origem de cada número: [RESUMO_PARA_REDACAO.md](docs/sp_ca
 
 ```text
 notebooks/
-  principal/                  análise atual (SP capital, ATO) — ler na ordem 01 → 02 → 03 → 04 → 05; 06 é complementar
+  principal/                  análise atual (SP capital, ATO) — ler na ordem 01 → 02 → 03 → 04 → 05; 06 e 07 são complementares
 docs/
   GUIA_DE_LEITURA.md          roteiro de leitura
   relatorio_analises_comentadas/  relatório de análises estatísticas (PDF, LaTeX e figuras)
@@ -98,9 +99,9 @@ Os documentos acadêmicos da Etapa 2 citam a numeração anterior dos notebooks;
 | `07_evolucao_ato_sp_capital_2014_2024.ipynb` | [`04_evolucao_historica.ipynb`](notebooks/principal/04_evolucao_historica.ipynb) |
 | `08_temporalidade_prenatal_sp_capital_2024.ipynb` | [`05_temporalidade_prenatal.ipynb`](notebooks/principal/05_temporalidade_prenatal.ipynb) |
 
-A leitura segue: 01 — qualidade geográfica e seleção da população; 02 — comparabilidade e propensity score; 03 — estimação ATO de 2024; 04 — evolução histórica de 2014 a 2024; 05 — temporalidade do pré-natal e seleção; 06 — análise complementar (logística do desfecho e peso contínuo), cujo título interno não tem número para não se confundir com o "06" histórico.
+A leitura segue: 01 — qualidade geográfica e seleção da população; 02 — comparabilidade e propensity score; 03 — estimação ATO de 2024; 04 — evolução histórica de 2014 a 2024; 05 — temporalidade do pré-natal e seleção; 06 — análise complementar (logística do desfecho e peso contínuo), cujo título interno não tem número para não se confundir com o "06" histórico; 07 — distribuição do peso ao nascer por grupo.
 
-**Títulos e referências internas.** Os títulos dos notebooks não têm número, e as referências entre eles usam a numeração atual (01 a 06). Só os prefixos `06_`, `07_` e `08_` nos nomes de exportação das figuras dos notebooks 03, 04 e 05 seguem a numeração anterior, a mesma citada na Etapa 2.
+**Títulos e referências internas.** Os títulos dos notebooks não têm número, e as referências entre eles usam a numeração atual (01 a 07). Só os prefixos `06_`, `07_` e `08_` nos nomes de exportação das figuras dos notebooks 03, 04 e 05 seguem a numeração anterior, a mesma citada na Etapa 2.
 
 ## 7. Como executar
 
@@ -127,7 +128,7 @@ jupyter lab
 
 ## 8. Como visualizar os gráficos
 
-Os seis [notebooks principais](notebooks/README.md) são a fonte oficial das análises, dos gráficos e das interpretações. Suas saídas salvas contêm 19 figuras em Plotly JSON com PNG de apoio.
+Os sete [notebooks principais](notebooks/README.md) são a fonte oficial das análises, dos gráficos e das interpretações. Suas saídas salvas contêm 28 figuras em Plotly JSON com PNG de apoio.
 
 Os gráficos são produzidos e armazenados nos próprios notebooks Jupyter. Para visualizá-los, utilize VS Code com suporte a Jupyter e Plotly, ou outro ambiente compatível. As representações PNG permanecem disponíveis como alternativa estática.
 
@@ -135,7 +136,7 @@ Em visualizadores compatíveis, o hover mostra valores, intervalos e tamanhos de
 
 ## 9. Fases anteriores do projeto
 
-A árvore ativa contém somente os seis notebooks da pesquisa sobre São Paulo (capital). A antiga Entrega 1 nacional AIPW e os artefatos da extensão V1/V2 foram retirados; os arquivos versionados deste lote podem ser recuperados no commit `af30d8d`. As fases removidas usam outras populações e estimadores, e seus números não devem ser combinados com os do estudo atual.
+A árvore ativa contém somente os sete notebooks da pesquisa sobre São Paulo (capital). A antiga Entrega 1 nacional AIPW e os artefatos da extensão V1/V2 foram retirados; os arquivos versionados deste lote podem ser recuperados no commit `af30d8d`. As fases removidas usam outras populações e estimadores, e seus números não devem ser combinados com os do estudo atual.
 
 Os registros históricos ainda necessários à preparação dos dados, à proveniência ou a funções preservadas estão identificados no [índice de outputs](outputs/README.md#proveniência-e-dependências-preservadas). A limpeza dessas funções permanece pendente.
 
