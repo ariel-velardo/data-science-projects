@@ -344,7 +344,7 @@ def test_figuras_plotly_incorporadas_nos_notebooks_principais():
         PRINCIPAL / "01_qualidade_geografica.ipynb": 2,
         PRINCIPAL / "02_comparabilidade.ipynb": 2,
         NB03: 3, NB04: 2, NB05: 2, NB06: 8,  # 06: OR, peso, ROC, precisão, calibração e três do SHAP
-        NB07: 9,  # dois histogramas, lado a lado, sobreposto, boxplot, KDE, ECDF, percentis e cauda inferior
+        NB07: 14,  # nove da distribuição (seções 2 a 9) e cinco do tamanho amostral (seções 10 e 11)
     }
     total = 0
     for caminho, quantidade in esperados.items():
@@ -368,7 +368,7 @@ def test_figuras_plotly_incorporadas_nos_notebooks_principais():
                 figuras.append(figura)
         assert len(figuras) == quantidade, caminho.name
         total += len(figuras)
-    assert total == 28
+    assert total == 33
 
 
 def test_links_relativos_e_ancoras(tmp_path):
