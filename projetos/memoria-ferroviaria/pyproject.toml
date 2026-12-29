@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "memoria-ferroviaria"
+version = "0.4.0"
+description = "Preservação digital, inventário e organização de dados sobre estações ferroviárias brasileiras."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "httpx>=0.27",
+    "lxml>=5.2",
+    "plotly>=6.0",
+    "polars>=1.0",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "rich>=13.7",
+    "typer>=0.12",
+    "warcio>=1.7.5",
+    "xlsxwriter>=3.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "ruff>=0.5"]
+
+[project.scripts]
+memoria-ferroviaria = "memoria_ferroviaria.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/memoria_ferroviaria"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PTH"]
