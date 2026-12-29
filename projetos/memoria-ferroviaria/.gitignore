@@ -1,0 +1,70 @@
+# Ambiente e caches
+.venv/
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Configuração local e identidade do HD (específicas desta máquina)
+.env
+.env.*
+!.env.example
+.storage-identity.json
+.memoria-ferroviaria.json
+
+# Editor, sistema e atalhos
+.vscode/
+.idea/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+*.lnk
+
+# Acervo e dados: ficam SOMENTE no HD externo
+/data/
+/MemoriaFerroviaria/
+/bronze/
+/silver/
+/gold/
+/control/
+/logs/
+/quarantine/
+/personal/
+/temp/
+/exports/
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.sqlite-*
+*.db
+*.parquet
+*.part
+*.warc
+*.warc.gz
+*.cdx
+*.cdxj
+*.sha256
+*.log
+*.jsonl
+*.csv
+*.xlsx
+*.zip
+*.bak
+*.tmp
+
+# Relatórios gerados: trazem números e caminhos locais
+/reports/
+/dashboard*.html
+/diagnostico*
+/simulacao-*
+/prontidao_preservacao*
+/comparativo_releitura*
+
+# Notebooks
+.ipynb_checkpoints/
